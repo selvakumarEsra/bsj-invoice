@@ -44,7 +44,7 @@ verifies:
 - Layout reflows at narrower widths the way the design's flex-wrap does: the sidebar stacks above the content, with no horizontal page scroll at 1024 px.
 
 <!-- id: REQ-BSJ-002 -->
-## Cashier sign-in MUST authenticate against stored accounts with lockout
+## Cashier sign-in MUST authenticate against stored accounts
 
 Cashier accounts live in the database and are created or reset outside the UI, through a CLI command. Passwords are stored as salted one-way hashes.
 
@@ -54,8 +54,7 @@ implementations:
   - frontend/src/pages/Login.tsx:Login
 
 verifies:
-  - backend/tests/test_api.py:test_lockout_after_five_failures
-  - backend/tests/test_api.py:test_success_resets_counter
+  - backend/tests/test_api.py:test_wrong_password_never_locks
   - backend/tests/test_api.py:test_staff_id_login_and_me
   - backend/tests/test_api.py:test_requires_auth
   - tools/e2e.py:run
@@ -64,9 +63,9 @@ verifies:
 <!-- id: REQ-BSJ-002.A1 -->
 - Correct username or staff ID plus password creates a session and lands on a new visit's Registration step.
 <!-- id: REQ-BSJ-002.A2 -->
-- A wrong password shows the design's red alert: "Username or password is incorrect. After 5 failed tries the account locks for 15 minutes."
+- A wrong password or unknown username shows the red alert "Username or password is incorrect."
 <!-- id: REQ-BSJ-002.A3 -->
-- After 5 consecutive failures the account rejects even the correct password for 15 minutes. A successful login resets the failure counter.
+- Failed attempts never lock an account: the correct password signs in no matter how many wrong ones preceded it.
 <!-- id: REQ-BSJ-002.A4 -->
 - The Show/Hide toggle switches the password field's visibility and its `aria-pressed` state.
 <!-- id: REQ-BSJ-002.A5 -->
@@ -271,7 +270,7 @@ verifies:
 <!-- id: REQ-BSJ-010.A2 -->
 - An Admin cannot disable or demote their own account, and the last active Admin cannot be removed; the save is refused with a message.
 <!-- id: REQ-BSJ-010.A3 -->
-- "Send password reset" replaces the password with a one-time temporary password shown once to the Admin, and clears any lockout.
+- "Send password reset" replaces the password with a one-time temporary password shown once to the Admin.
 
 <!-- id: REQ-BSJ-011 -->
 ## Physiotherapists and services managed by an Admin MUST drive the front-desk lists
@@ -373,12 +372,15 @@ implementations:
 
 verifies:
   - tools/e2e.py:run
+  - backend/tests/test_api.py:test_admin_password_follows_env
 
 ## Acceptance
 <!-- id: REQ-BSJ-015.A1 -->
 - `docker compose up --build` starts the app (API + built UI on one port) and PostgreSQL with a persistent volume; the app waits for the database to be healthy and passes its own health check.
 <!-- id: REQ-BSJ-015.A2 -->
-- Production starts without demo accounts or sample patients: the first admin comes from `BSJ_ADMIN_USERNAME` / `BSJ_ADMIN_PASSWORD`, and session cookies are `Secure` when `BSJ_SECURE_COOKIES=1`. A missing admin password is refused at start-up rather than creating an account without one.
+- Production starts without demo accounts or sample patients: the admin account comes from `BSJ_ADMIN_USERNAME` / `BSJ_ADMIN_PASSWORD`, and session cookies are `Secure` when `BSJ_SECURE_COOKIES=1`. A missing or short (under 8 characters) admin password is refused at start-up rather than creating an account without one.
+<!-- id: REQ-BSJ-015.A6 -->
+- `BSJ_ADMIN_PASSWORD` is the admin's password on every start: when the account already exists with a different password, start-up replaces it, so the configured password always signs in.
 <!-- id: REQ-BSJ-015.A3 -->
 - The compose file uses Coolify's generated `SERVICE_PASSWORD_*` / `SERVICE_FQDN_*` variables, so Coolify can deploy it with no edits, and still runs locally with defaults.
 <!-- id: REQ-BSJ-015.A4 -->

@@ -55,6 +55,7 @@ def init_db() -> None:
                            f"root with `{START_DEV_DB}` (or set DATABASE_URL).") from e
     SQLModel.metadata.create_all(engine)
     _add_missing_columns()
+    _drop_retired_columns()
 
 
 def _literal(v) -> str:
@@ -81,6 +82,18 @@ def _add_missing_columns() -> None:
                 default = col.default.arg if col.default is not None and not callable(col.default.arg) else None
                 clause = "" if default is None else f" DEFAULT {_literal(default)}"
                 conn.execute(text(f"ALTER TABLE {q(table.name)} ADD COLUMN {q(col.name)} {ddl}{clause}"))
+
+
+# Columns removed from the models; dropped so their NOT NULL constraints can't break inserts.
+RETIRED_COLUMNS = {"user": ["failed_count", "locked_until"]}  # sign-in lockout, removed (REQ-BSJ-002.A3)
+
+
+def _drop_retired_columns() -> None:
+    q = engine.dialect.identifier_preparer.quote
+    with engine.begin() as conn:
+        for table, cols in RETIRED_COLUMNS.items():
+            for col in cols:
+                conn.execute(text(f"ALTER TABLE IF EXISTS {q(table)} DROP COLUMN IF EXISTS {q(col)}"))
 
 
 def get_session():

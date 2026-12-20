@@ -15,8 +15,6 @@ class User(SQLModel, table=True):
     staff_id: Optional[str] = Field(default=None, index=True)
     display_name: str
     password_hash: str
-    failed_count: int = 0
-    locked_until: Optional[NaiveDatetime] = None
     role: str = "Cashier"  # Cashier | Admin
     status: str = "Active"  # Active | Disabled
     mobile: str = ""

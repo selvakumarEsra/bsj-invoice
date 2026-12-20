@@ -1,4 +1,4 @@
-"""Cashier authentication with lockout (REQ-BSJ-002) and roles (REQ-BSJ-009)."""
+"""Cashier authentication (REQ-BSJ-002) and roles (REQ-BSJ-009)."""
 from __future__ import annotations
 
 import hashlib
@@ -15,8 +15,6 @@ from .db import get_session
 from .models import AuthSession, User
 
 COOKIE = "bsj_session"
-MAX_FAILS = 5
-LOCK_MINUTES = 15
 REMEMBER_DAYS = 7
 SESSION_HOURS = 12
 SECURE_COOKIES = os.environ.get("BSJ_SECURE_COOKIES") == "1"  # behind HTTPS in production (REQ-BSJ-015.A2)
@@ -63,7 +61,7 @@ def _out(u: User) -> UserOut:
 DISABLED = "This account is disabled. Ask an admin to turn it back on."
 
 
-BAD_CREDENTIALS = "Username or password is incorrect. After 5 failed tries the account locks for 15 minutes."
+BAD_CREDENTIALS = "Username or password is incorrect."
 
 
 @router.post("/login", response_model=UserOut)
@@ -71,23 +69,10 @@ def login(body: LoginIn, response: Response, s: Session = Depends(get_session)):
     name = body.username.strip()
     user = s.exec(select(User).where(or_(User.username == name, User.staff_id == name))).first()
     now = _now()
-    if user is None:
-        raise HTTPException(401, BAD_CREDENTIALS)
-    if user.locked_until and user.locked_until > now:
-        raise HTTPException(423, f"Account locked until {user.locked_until:%H:%M}. "
-                                 "After 5 failed tries the account locks for 15 minutes.")
-    if not verify_password(body.password, user.password_hash):
-        user.failed_count += 1
-        if user.failed_count >= MAX_FAILS:
-            user.locked_until = now + timedelta(minutes=LOCK_MINUTES)
-            user.failed_count = 0
-        s.add(user)
-        s.commit()
+    if user is None or not verify_password(body.password, user.password_hash):
         raise HTTPException(401, BAD_CREDENTIALS)
     if user.status != "Active":  # only revealed to someone who knows the password
         raise HTTPException(403, DISABLED)
-    user.failed_count = 0
-    user.locked_until = None
     user.last_login_at = now
     token = secrets.token_urlsafe(32)
     expires = now + (timedelta(days=REMEMBER_DAYS) if body.remember else timedelta(hours=SESSION_HOURS))

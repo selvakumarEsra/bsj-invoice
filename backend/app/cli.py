@@ -3,7 +3,6 @@
     uv run python -m app.cli create-user cashier03 --name "Fatima" --staff-id EBSJ-ST-003
     uv run python -m app.cli create-user admin02 --name "Clinic manager" --role Admin
     uv run python -m app.cli reset-password cashier02
-    uv run python -m app.cli unlock cashier02
     uv run python -m app.cli seed
 """
 from __future__ import annotations
@@ -41,8 +40,6 @@ def main(argv: list[str] | None = None) -> None:
     r = sub.add_parser("reset-password")
     r.add_argument("username")
     r.add_argument("--password", default=None)
-    u = sub.add_parser("unlock")
-    u.add_argument("username")
     sub.add_parser("seed")
     args = ap.parse_args(argv)
 
@@ -62,10 +59,7 @@ def main(argv: list[str] | None = None) -> None:
         else:
             if not user:
                 sys.exit(f"No user {args.username}.")
-            if args.cmd == "reset-password":
-                user.password_hash = hash_password(_pw(args))
-            user.failed_count = 0
-            user.locked_until = None
+            user.password_hash = hash_password(_pw(args))
             s.add(user)
         s.commit()
     print("Done.")

@@ -43,8 +43,8 @@ PostgreSQL is the only supported database. `DATABASE_URL` (`postgresql+psycopg:/
 upgraded (new columns added) and seeded on start. Emirates ID images are stored as `bytea` in the `patient` table.
 
 Start-up switches: `BSJ_SAMPLE_DATA=0` skips the design's sample patients/visits, `BSJ_NO_DEMO_USER=1` skips
-the demo accounts, `BSJ_ADMIN_USERNAME` + `BSJ_ADMIN_PASSWORD` (8+ chars) create the first admin if that account
-doesn't exist, and `BSJ_SECURE_COOKIES=1` marks the session cookie `Secure` (HTTPS only).
+the demo accounts, `BSJ_ADMIN_USERNAME` + `BSJ_ADMIN_PASSWORD` (8+ chars) create that admin account and reset its password
+to `BSJ_ADMIN_PASSWORD` on every start, and `BSJ_SECURE_COOKIES=1` marks the session cookie `Secure` (HTTPS only).
 
 ## Docker
 
@@ -92,7 +92,6 @@ cd backend
 uv run python -m app.cli create-user cashier03 --name "Fatima" --staff-id EBSJ-ST-003
 uv run python -m app.cli create-user admin02 --name "Clinic manager" --role Admin
 uv run python -m app.cli reset-password cashier02
-uv run python -m app.cli unlock cashier02      # clears a 5-failure / 15-minute lockout
 ```
 
 Admins edit names, roles, mobile/email and Active/Disabled status on **Admin settings → Users**, and
@@ -124,7 +123,7 @@ registration screen links to it). All patients → **Re-scan Emirates ID** repla
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d --wait
-cd backend && uv run pytest     # auth/lockout, numbering, bill maths, API flow, admin, patients
+cd backend && uv run pytest     # auth, numbering, bill maths, API flow, admin, patients
 # Tests use the `bsj_test` database on the dev server (created if missing; its tables are DROPPED each run).
 # Elsewhere: TEST_DATABASE_URL=postgresql+psycopg://… uv run pytest
 

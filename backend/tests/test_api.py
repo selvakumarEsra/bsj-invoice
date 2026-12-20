@@ -5,41 +5,39 @@ from app.models import User
 from app.seed import seed
 
 
-def _reset_user():
-    with Session(db.engine) as s:
-        u = s.exec(select(User).where(User.username == "cashier01")).one()
-        u.failed_count, u.locked_until = 0, None
-        s.add(u)
-        s.commit()
-
-
 def test_requires_auth(client):
     assert client.get("/api/masters").status_code == 401
     assert client.get("/api/health").status_code == 200
 
 
-def test_lockout_after_five_failures(client):
-    _reset_user()
-    for _ in range(5):
+def test_wrong_password_never_locks(client):
+    """REQ-BSJ-002.A2/A3 — plain error message; no lockout however many failures."""
+    for _ in range(8):
         r = client.post("/api/auth/login", json={"username": "cashier01", "password": "nope"})
         assert r.status_code == 401
-        assert "After 5 failed tries" in r.json()["detail"]
-    r = client.post("/api/auth/login", json={"username": "cashier01", "password": "elite123"})
-    assert r.status_code == 423
-    _reset_user()
-
-
-def test_success_resets_counter(client):
-    _reset_user()
-    for _ in range(4):
-        client.post("/api/auth/login", json={"username": "cashier01", "password": "nope"})
+        assert r.json()["detail"] == "Username or password is incorrect."
+    assert client.post("/api/auth/login", json={"username": "nobody", "password": "x"}).status_code == 401
     assert client.post("/api/auth/login", json={"username": "cashier01", "password": "elite123"}).status_code == 200
-    with Session(db.engine) as s:
-        assert s.exec(select(User).where(User.username == "cashier01")).one().failed_count == 0
+
+
+def test_admin_password_follows_env(client, monkeypatch):
+    """REQ-BSJ-015.A6 — BSJ_ADMIN_PASSWORD is (re)applied on every start; short ones are refused."""
+    import pytest
+    from app.seed import _seed_bootstrap_admin
+    monkeypatch.setenv("BSJ_ADMIN_USERNAME", "opsadmin")
+    for pw in ("first-password-1", "second-password-2"):
+        monkeypatch.setenv("BSJ_ADMIN_PASSWORD", pw)
+        with Session(db.engine) as s:
+            _seed_bootstrap_admin(s)
+        r = client.post("/api/auth/login", json={"username": "opsadmin", "password": pw})
+        assert r.status_code == 200 and r.json()["role"] == "Admin"
+    assert client.post("/api/auth/login", json={"username": "opsadmin", "password": "first-password-1"}).status_code == 401
+    monkeypatch.setenv("BSJ_ADMIN_PASSWORD", "short")
+    with Session(db.engine) as s, pytest.raises(RuntimeError, match="8\\+ characters"):
+        _seed_bootstrap_admin(s)
 
 
 def test_staff_id_login_and_me(client):
-    _reset_user()
     r = client.post("/api/auth/login", json={"username": "EBSJ-ST-001", "password": "elite123", "remember": True})
     assert r.status_code == 200
     assert "Max-Age" in r.headers["set-cookie"]

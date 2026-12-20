@@ -33,7 +33,7 @@ def run(app: str, out: str | None) -> None:
         expect(page.locator("#pw")).to_have_attribute("type", "text")
         page.get_by_role("button", name="Hide").click()
         page.get_by_role("button", name="Sign in").click()
-        expect(page.get_by_role("alert")).to_contain_text("After 5 failed tries")
+        expect(page.get_by_role("alert")).to_have_text("Username or password is incorrect.")
 
         page.fill("#pw", "elite123")
         page.get_by_role("button", name="Sign in").click()

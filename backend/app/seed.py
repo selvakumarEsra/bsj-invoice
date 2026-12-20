@@ -8,7 +8,7 @@ from pathlib import Path
 from sqlmodel import Session, select
 
 from . import billing
-from .auth import hash_password
+from .auth import hash_password, verify_password
 from .db import engine, init_db
 from .models import (Counter, Insurer, LineItem, Patient, PolicyTier, ServiceItem, Setting,
                      Staff, Tpa, User, Visit)
@@ -164,19 +164,27 @@ def seed(with_sample: bool = True) -> None:
 
 
 def _seed_bootstrap_admin(s: Session) -> None:
-    """Production first admin from BSJ_ADMIN_USERNAME / BSJ_ADMIN_PASSWORD (REQ-BSJ-015.A2).
+    """Admin account from BSJ_ADMIN_USERNAME / BSJ_ADMIN_PASSWORD (REQ-BSJ-015.A2, A6).
 
-    Only acts while the named account does not exist; never changes an existing password.
+    Creates the account if it is missing; if it exists with a different password, the configured
+    password replaces it, so BSJ_ADMIN_PASSWORD always signs in.
     """
     username = os.environ.get("BSJ_ADMIN_USERNAME", "").strip()
-    if not username or s.exec(select(User).where(User.username == username)).first():
+    if not username:
         return
     password = os.environ.get("BSJ_ADMIN_PASSWORD", "")
     if len(password) < 8:
-        raise RuntimeError("BSJ_ADMIN_PASSWORD must be set (8+ characters) to create the first admin "
+        raise RuntimeError("BSJ_ADMIN_PASSWORD must be set (8+ characters) for the admin "
                            f"account '{username}'.")
-    s.add(User(username=username, display_name=os.environ.get("BSJ_ADMIN_NAME", "Administrator"),
-               role="Admin", password_hash=hash_password(password)))
+    user = s.exec(select(User).where(User.username == username)).first()
+    if user is None:
+        s.add(User(username=username, display_name=os.environ.get("BSJ_ADMIN_NAME", "Administrator"),
+                   role="Admin", password_hash=hash_password(password)))
+    elif not verify_password(password, user.password_hash):
+        user.password_hash = hash_password(password)
+        s.add(user)
+    else:
+        return
     s.commit()
 
 

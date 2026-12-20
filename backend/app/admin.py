@@ -80,8 +80,6 @@ def reset_user_password(uid: int, s: Session = Depends(get_session), me: User = 
     u = _get_user(s, uid)
     temp = "-".join(secrets.token_hex(2).upper() for _ in range(3))
     u.password_hash = hash_password(temp)
-    u.failed_count = 0
-    u.locked_until = None
     s.add(u)
     audit.record(s, me, "user", u.id, "reset-password")
     s.commit()
