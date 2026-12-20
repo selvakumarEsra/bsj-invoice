@@ -13,7 +13,7 @@ The front-desk web app for Elite Bone, Spine, Joint and Physiotherapy Center (Aj
 
 The visual contract is the Claude Design export "Elite BSJ – Patient Intake & Billing". Revision 2 of the export (`…-project_v2.zip`) has ten artboards: `Login`, `Main`, `Payment`, `Services`, `BillCopy`, `Patients`, `Admin` (Users), `AdminPhysios`, `AdminServices` and `AdminClinic`. A copy is kept at `design/` in this repo. The app MUST reproduce those artboards pixel-for-pixel.
 
-Stack (user-chosen): Python FastAPI backend, React (Vite + TypeScript) frontend. Database: SQLite for development, PostgreSQL in production (MariaDB also supported) — see REQ-BSJ-014. Deployment: Docker Compose on Coolify — see REQ-BSJ-015.
+Stack (user-chosen): Python FastAPI backend, React (Vite + TypeScript) frontend, PostgreSQL database (the only supported engine, in development, tests and production — REQ-BSJ-014). Deployment: Docker Compose on Coolify — see REQ-BSJ-015.
 
 Sample data note from the design: the patient, prices and insurer picks are placeholders. Logo is supplied; TRN, P.O. Box, phone, email, real service codes and rates and the VAT decision (0 % or 5 %) are still pending from the clinic. These MUST be configurable, not hard-coded.
 
@@ -189,7 +189,7 @@ verifies:
 - Reopening a saved visit's bill copy reproduces the same document, and the "Bill copies" nav lists past bills.
 
 <!-- id: REQ-BSJ-007 -->
-## The app MUST run locally with one lightweight database file
+## The app MUST run locally against a PostgreSQL database
 
 implementations:
   - backend/app/seed.py:seed
@@ -201,7 +201,7 @@ verifies:
 
 ## Acceptance
 <!-- id: REQ-BSJ-007.A1 -->
-- A single SQLite file holds all data. First start creates the schema and seeds the master lists, the service catalogue, clinic settings and the sample visit.
+- One PostgreSQL database holds all data. First start creates the schema and seeds the master lists, the service catalogue, clinic settings and the sample visit.
 <!-- id: REQ-BSJ-007.A2 -->
 - A documented command creates a cashier account, e.g. `python -m app.cli create-user cashier01`.
 <!-- id: REQ-BSJ-007.A3 -->
@@ -339,25 +339,28 @@ verifies:
 - "Recent visits & bills" lists the patient's last three billed visits with services, date, receipt number, doctor and amount, each linking to its bill copy.
 
 <!-- id: REQ-BSJ-014 -->
-## The database engine MUST be selectable by configuration
+## The app MUST use PostgreSQL as its only database
 
-`DATABASE_URL` selects the engine: unset means the SQLite file (development), `postgresql+psycopg://…` means PostgreSQL (production default) and `mysql+pymysql://…` means MariaDB. The schema, seed and forward-only column migration run unchanged on each.
+`DATABASE_URL` (`postgresql+psycopg://…`; `postgres://` and `postgresql://` are accepted) selects the database. When it is unset the app uses the development PostgreSQL from `docker-compose.dev.yml` (`127.0.0.1:5433`, database `bsj`); production sets it to the PostgreSQL in `docker-compose.yml`. There is no file-database fallback. The schema, seed and forward-only column migration run on start.
 
 implementations:
-  - backend/app/db.py:make_engine
+  - backend/app/db.py:database_url
   - backend/app/db.py:_add_missing_columns
   - backend/app/db.py:next_seq
 
 verifies:
   - backend/tests/test_api.py:test_seed_idempotent
   - backend/tests/test_admin.py:test_eid_image_stored_on_patient
+  - backend/tests/test_api.py:test_postgres_only
 
 ## Acceptance
 <!-- id: REQ-BSJ-014.A1 -->
-- The full backend test suite passes against PostgreSQL (`TEST_DATABASE_URL=postgresql+psycopg://…`) as well as SQLite.
+- The full backend test suite runs against PostgreSQL.
 <!-- id: REQ-BSJ-014.A2 -->
-- Emirates ID images up to 8 MB are stored intact on every engine (PostgreSQL `bytea`, MariaDB `LONGBLOB`).
+- Start-up is refused with a clear message when `DATABASE_URL` names a database other than PostgreSQL, or when the PostgreSQL server cannot be reached (the message says how to start the development database).
 <!-- id: REQ-BSJ-014.A3 -->
+- Emirates ID images up to 8 MB are stored intact (`bytea`).
+<!-- id: REQ-BSJ-014.A4 -->
 - Document-number counters are taken under a row lock, so two concurrent saves never receive the same encounter or receipt number.
 
 <!-- id: REQ-BSJ-015 -->

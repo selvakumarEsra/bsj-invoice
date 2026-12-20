@@ -1,4 +1,4 @@
-"""SQLite schema (SQLModel). One file, created on first start."""
+"""PostgreSQL schema (SQLModel), created and upgraded on start (REQ-BSJ-014)."""
 from __future__ import annotations
 
 from datetime import date, datetime
@@ -6,12 +6,7 @@ from typing import Optional
 
 from pydantic import NaiveDatetime
 from sqlalchemy import Column, LargeBinary, Text
-from sqlalchemy.dialects.mysql import LONGBLOB
 from sqlmodel import Field, SQLModel
-
-
-# MariaDB's plain BLOB stops at 64 KB; card photos need LONGBLOB (REQ-BSJ-014.A2).
-ImageBytes = LargeBinary().with_variant(LONGBLOB(), "mysql", "mariadb")
 
 
 class User(SQLModel, table=True):
@@ -115,7 +110,7 @@ class Patient(SQLModel, table=True):
     insurer: str = ""
     card_no: str = ""
     # Emirates ID card image as uploaded / photographed (REQ-BSJ-008)
-    eid_image: Optional[bytes] = Field(default=None, sa_column=Column(ImageBytes, nullable=True))
+    eid_image: Optional[bytes] = Field(default=None, sa_column=Column(LargeBinary, nullable=True))  # bytea
     eid_image_name: str = ""
     eid_image_mime: str = ""
     eid_check: str = ""  # comma-separated fields the card read flagged "Check"

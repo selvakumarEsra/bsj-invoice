@@ -8,13 +8,16 @@ Services & packages, Clinic details — Admin role only).
 - **Spec (contract):** `specs/bsj-billing.md`
 - **Design source:** `design/` (Claude Design export; the screens are pixel-matched to it)
 - **Stack:** FastAPI + SQLModel (`backend/`), React 18 + Vite + TypeScript (`frontend/`)
-- **Database:** SQLite in development, PostgreSQL in production (MariaDB also supported) — set `DATABASE_URL`
+- **Database:** PostgreSQL only (development, tests and production)
 - **Deployment:** Docker Compose on Coolify — say **"Release"** (or run `scripts/release.sh`)
 
 ## Run (development)
 
 ```bash
-# API — creates & seeds backend/bsj.sqlite3 on first start
+# PostgreSQL 17 on 127.0.0.1:5433 (user / password / database: bsj)
+docker compose -f docker-compose.dev.yml up -d --wait
+
+# API — uses that database unless DATABASE_URL says otherwise — creates, upgrades & seeds the schema on start
 cd backend && uv sync && uv run uvicorn app.main:app --reload --port 8010
 
 # UI — http://localhost:5173 (proxies /api → :8010)
@@ -29,20 +32,15 @@ Change these before real use (or start with `BSJ_NO_DEMO_USER=1` and create acco
 
 ```bash
 cd frontend && npm run build          # → frontend/dist, served by FastAPI
-cd backend && uv run uvicorn app.main:app --host 0.0.0.0 --port 8010
+cd backend && DATABASE_URL=postgresql+psycopg://… uv run uvicorn app.main:app --host 0.0.0.0 --port 8010
 ```
 
 ## Database
 
-| `DATABASE_URL` | Engine |
-|---|---|
-| *(unset)* | SQLite file `backend/bsj.sqlite3` (`BSJ_DB=/path/file.sqlite3` to move it) |
-| `postgresql+psycopg://user:pass@host:5432/bsj` | PostgreSQL — production default (`postgres://…` also accepted) |
-| `mysql+pymysql://user:pass@host:3306/bsj` | MariaDB / MySQL (`mariadb://…` also accepted) |
-
-The schema is created, upgraded (new columns added) and seeded on start on every engine. The backend tests run
-against any of them: `TEST_DATABASE_URL=postgresql+psycopg://… uv run pytest` (it **drops all tables** in that
-database first — use a throwaway one).
+PostgreSQL is the only supported database. `DATABASE_URL` (`postgresql+psycopg://user:pass@host:5432/db`;
+`postgres://…` and `postgresql://…` are accepted) picks the server; unset, it is the dev database above
+(`postgresql+psycopg://bsj:bsj@127.0.0.1:5433/bsj`). If the server can't be reached the app says so and stops. The schema is created,
+upgraded (new columns added) and seeded on start. Emirates ID images are stored as `bytea` in the `patient` table.
 
 Start-up switches: `BSJ_SAMPLE_DATA=0` skips the design's sample patients/visits, `BSJ_NO_DEMO_USER=1` skips
 the demo accounts, `BSJ_ADMIN_USERNAME` + `BSJ_ADMIN_PASSWORD` (8+ chars) create the first admin if that account
@@ -120,11 +118,15 @@ registration screen links to it). All patients → **Re-scan Emirates ID** repla
 ## Tests
 
 ```bash
-cd backend && uv run pytest                     # auth/lockout, numbering, bill maths, API flow, admin, patients
+docker compose -f docker-compose.dev.yml up -d --wait
+cd backend && uv run pytest     # auth/lockout, numbering, bill maths, API flow, admin, patients
+# Tests use the `bsj_test` database on the dev server (created if missing; its tables are DROPPED each run).
+# Elsewhere: TEST_DATABASE_URL=postgresql+psycopg://… uv run pytest
 
 # UI checks — need the API serving the built SPA on a fresh DB, plus the design served statically:
 cd frontend && npm run build
-cd backend && BSJ_DB=/tmp/bsj-check.sqlite3 uv run uvicorn app.main:app --port 8010 &
+docker compose -f docker-compose.dev.yml exec postgres sh -c 'dropdb -U bsj --if-exists bsj_check && createdb -U bsj bsj_check'
+cd backend && DATABASE_URL=postgresql+psycopg://bsj:bsj@127.0.0.1:5433/bsj_check uv run uvicorn app.main:app --port 8010 &
 cd design && python3 -I -m http.server 8765 &
 python3 tools/pixel_diff.py      # all 10 screens vs their artboards, fails above 1 % differing pixels (run first:
                                  # e2e adds patients that the All patients artboard doesn't have)

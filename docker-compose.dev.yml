@@ -1,0 +1,25 @@
+# Development PostgreSQL (REQ-BSJ-014) on 127.0.0.1:5433 — the dev API and the test suite use it.
+#   docker compose -f docker-compose.dev.yml up -d --wait
+#   export DATABASE_URL=postgresql+psycopg://bsj:bsj@127.0.0.1:5433/bsj
+# Tests use a separate `bsj_test` database on the same server (created automatically).
+name: bsj-dev
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=bsj
+      - POSTGRES_PASSWORD=bsj
+      - POSTGRES_DB=bsj
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - bsj-dev-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bsj -d bsj"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  bsj-dev-pgdata:

@@ -86,3 +86,20 @@ def test_full_visit_flow(authed):
     assert rc.startswith("EBSJ/") and "/ORD/RC-" in rc
     again = authed.put(f"/api/visits/{vid}/services", json=ok).json()
     assert again["visit"]["receipt_no"] == rc  # re-save keeps the same receipt number
+
+
+def test_postgres_only(monkeypatch):
+    """REQ-BSJ-014.A2 — no SQLite (or other) fallback; unset means the dev Postgres; unreachable is explained."""
+    import pytest
+    from app import db
+    from app.db import DEV_DATABASE_URL, database_url
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    assert database_url() == DEV_DATABASE_URL
+    monkeypatch.setattr(db, "engine", db.make_engine("postgresql+psycopg://u:p@127.0.0.1:1/none"))
+    with pytest.raises(RuntimeError, match="Cannot reach PostgreSQL.*docker-compose.dev.yml"):
+        db.init_db()
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///bsj.sqlite3")
+    with pytest.raises(RuntimeError, match="must point at PostgreSQL"):
+        database_url()
+    monkeypatch.setenv("DATABASE_URL", "postgres://u:p@db:5432/bsj")
+    assert database_url() == "postgresql+psycopg://u:p@db:5432/bsj"

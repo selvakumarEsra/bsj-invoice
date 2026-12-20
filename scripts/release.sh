@@ -27,7 +27,8 @@ say "Checking the working tree"
 git fetch --quiet origin main
 [[ -z "$(git rev-list HEAD..origin/main)" ]] || die "origin/main has commits you don't have — pull first."
 
-say "Backend tests"
+say "Backend tests (PostgreSQL from docker-compose.dev.yml)"
+docker compose -f docker-compose.dev.yml up -d --wait >/dev/null
 (cd backend && uv run python -m pytest -q)
 
 say "Frontend typecheck + build"

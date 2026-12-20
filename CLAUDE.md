@@ -17,8 +17,9 @@ When the user says **"Release"**, run `scripts/release.sh` from the repo root:
 
 ## Commands
 
-- Backend: `cd backend && uv run uvicorn app.main:app --reload --port 8010` · tests `uv run pytest`
-  (any engine: `TEST_DATABASE_URL=postgresql+psycopg://… uv run pytest` — drops tables in that DB)
+- Database (PostgreSQL only): `docker compose -f docker-compose.dev.yml up -d --wait` → 127.0.0.1:5433, user/pass `bsj`
+- Backend: `cd backend && uv run uvicorn app.main:app --reload --port 8010` (unset `DATABASE_URL` = that dev database)
+  · tests `uv run pytest` (uses/creates the `bsj_test` database on that server and drops its tables)
 - Frontend: `cd frontend && npm run dev` (proxies `/api` → :8010) · `npx tsc --noEmit -p .`
 - UI checks (need the built SPA served on a fresh DB, and `design/` served on :8765):
   `python3 tools/pixel_diff.py` **before** `python3 tools/e2e.py`
@@ -27,6 +28,6 @@ When the user says **"Release"**, run `scripts/release.sh` from the repo root:
 ## Conventions
 
 - Spec first: add/adjust requirements in `specs/bsj-billing.md` before code; `specship lint specs/bsj-billing.md`.
-- Database: `DATABASE_URL` selects SQLite (unset) / PostgreSQL / MariaDB. New model columns are added on start
+- Database: PostgreSQL only — no SQLite/MariaDB; `DATABASE_URL` overrides the dev default. New model columns are added on start
   by `app/db.py:_add_missing_columns` — keep new fields defaulted.
 - Port 8000 on this machine is taken by Docker; dev API uses 8010.
