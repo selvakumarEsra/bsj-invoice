@@ -55,7 +55,7 @@ git push origin "$version"
 
 say "Triggering the Coolify deployment"
 api="${COOLIFY_URL%/}/api/v1"
-resp=$(curl -fsS "$api/deploy?uuid=${COOLIFY_APP_UUID}&force=false" -H "Authorization: Bearer ${COOLIFY_TOKEN}") \
+resp=$(curl -fsS -X POST "$api/deploy?uuid=${COOLIFY_APP_UUID}&force=false" -H "Authorization: Bearer ${COOLIFY_TOKEN}") \
   || die "Coolify refused the deploy request (check COOLIFY_URL / COOLIFY_TOKEN / COOLIFY_APP_UUID)."
 dep=$(printf '%s' "$resp" | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d.get("deployments") or [{}])[0].get("deployment_uuid",""))')
 [[ -n "$dep" ]] || die "Coolify did not return a deployment id: $resp"
