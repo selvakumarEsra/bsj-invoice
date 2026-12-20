@@ -54,8 +54,11 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 # → http://localhost:8010  (sign in with BSJ_ADMIN_USERNAME / BSJ_ADMIN_PASSWORD)
 ```
 
-`docker-compose.yml` is the production stack: the app image (API + built UI on port 8000) and PostgreSQL 17
-with a persistent `bsj-pgdata` volume. It starts with no demo accounts and no sample data.
+`docker-compose.yml` is the production stack: the app image (API + built UI on port 8000), PostgreSQL 17
+with a persistent `bsj-pgdata` volume, and a Cloudflare Tunnel connector (`cloudflared`, using
+`CLOUDFLARED_TUNNEL_TOKEN`) that starts once the app is healthy. It starts with no demo accounts and no sample data.
+The local override never starts the tunnel connector, so your machine can't take production traffic; to test the
+tunnel deliberately, add `--profile tunnel`.
 
 ## Production on Coolify (one-time setup)
 
@@ -63,8 +66,10 @@ with a persistent `bsj-pgdata` volume. It starts with no demo accounts and no sa
    **Build pack: Docker Compose**, compose file `/docker-compose.yml`.
 2. Set the domain on the **app** service (e.g. `https://billing.yourclinic.ae`); Coolify issues the TLS certificate
    and routes it to port 8000. `SERVICE_USER_POSTGRES` / `SERVICE_PASSWORD_POSTGRES` are generated for you.
-3. In **Environment Variables** set `BSJ_ADMIN_PASSWORD` (required, 8+ chars) and optionally `BSJ_ADMIN_USERNAME`
-   / `BSJ_ADMIN_NAME`. Leave `BSJ_SAMPLE_DATA=0`.
+3. In **Environment Variables** set `BSJ_ADMIN_PASSWORD` (required, 8+ chars) and `CLOUDFLARED_TUNNEL_TOKEN`
+   (required), and optionally `BSJ_ADMIN_USERNAME` / `BSJ_ADMIN_NAME`. Leave `BSJ_SAMPLE_DATA=0`.
+   In Cloudflare (**Zero Trust → Networks → Tunnels → your tunnel → Public hostnames**) point the hostname at
+   service `http://app:8000`. When traffic comes through the tunnel you don't need a Coolify domain in step 2.
 4. Turn **off** "Auto Deploy" on push if releases should only go out when you say "Release".
 5. Create an API token (**Keys & Tokens → API tokens**, permission *deploy*), copy the resource UUID from its URL,
    and fill `.env.release` (see `.env.release.example`) on the machine you release from.

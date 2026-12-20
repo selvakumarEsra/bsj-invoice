@@ -7,3 +7,9 @@ services:
       - "127.0.0.1:8010:8000"
     environment:
       - BSJ_SECURE_COOKIES=0
+  # Never join the production Cloudflare Tunnel from a developer machine (REQ-BSJ-015.A5):
+  # the connector only starts if you explicitly pass `--profile tunnel`.
+  cloudflared:
+    profiles: ["tunnel"]
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARED_TUNNEL_TOKEN:-local-not-used}

@@ -383,3 +383,5 @@ verifies:
 - The compose file uses Coolify's generated `SERVICE_PASSWORD_*` / `SERVICE_FQDN_*` variables, so Coolify can deploy it with no edits, and still runs locally with defaults.
 <!-- id: REQ-BSJ-015.A4 -->
 - "Release" runs the tests, pushes `main` with a version tag to GitHub and triggers the Coolify deployment through its API; it stops before pushing if the tests fail or the working tree is dirty.
+<!-- id: REQ-BSJ-015.A5 -->
+- The stack includes a Cloudflare Tunnel connector authenticated by `CLOUDFLARED_TUNNEL_TOKEN`, which publishes the app through Cloudflare without opening inbound ports; it starts only after the app is healthy, and a missing token is refused at start-up. The local stack (`docker-compose.local.yml`) does not start the connector, so a developer machine never joins the production tunnel.
