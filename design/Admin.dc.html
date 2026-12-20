@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Users – Elite BSJ Admin</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F1E2B;background:#F4F7F8}
+a{color:#0E7C7B}a:hover{color:#0A5E5D}
+.f label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.01em}
+.f input,.f select{width:100%;box-sizing:border-box;height:44px;border:1px solid #CBD5DC;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:#0F1E2B;background:#fff}
+.f input[readonly]{background:#F4F7F8;color:#475569}
+.nav a{color:#D5E3EA;text-decoration:none}
+.nav a:hover{color:#fff}
+.grp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FA3B5;padding:0 12px;margin:14px 0 6px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE5EA;border-radius:10px;font-size:14px}
+.t th,.t td{padding:11px 14px;border-bottom:1px solid #E8EEF1;text-align:left;vertical-align:middle}
+.t thead th{background:#F4F7F8;font-size:12px;font-weight:600;color:#475569;letter-spacing:.02em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.mono{font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #CBD5DC;background:#fff;color:#334155;cursor:pointer}
+.btn.pri{background:#0E7C7B;border-color:#0E7C7B;color:#fff;min-height:44px;padding:0 18px;font-size:14px}
+.btn.del{color:#B42318;border-color:#F1C4C0}
+</style>
+</helmet>
+<div style="min-height: 960px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <aside class="nav" style="flex: 1 1 220px; max-width: 100%; background: #0F2A3A; color: #fff; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <img src="./assets/6259827697d2d1f89bc8d82c9d595a37.png" alt="Elite BSJ logo" style="width: 48px; height: 48px; border-radius: 50%; display: block; flex: none">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Elite BSJ</div>
+        <div style="font-size: 12px; color: #A9C4D1">Ajman · Admin</div>
+      </div>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+      <div class="grp" style="margin-top: 0">Patients</div>
+      <a href="Patients.dc.html" style="padding: 11px 12px; border-radius: 8px">All patients</a>
+      <a href="Main.dc.html" style="padding: 11px 12px; border-radius: 8px">New registration</a>
+      <div class="grp">Visit &amp; billing</div>
+      <a href="Payment.dc.html" style="padding: 11px 12px; border-radius: 8px">Payment &amp; Insurance</a>
+      <a href="Services.dc.html" style="padding: 11px 12px; border-radius: 8px">Billing</a>
+      <a href="BillCopy.dc.html" style="padding: 11px 12px; border-radius: 8px">Bill copies</a>
+      <div class="grp" style="display: flex; align-items: center; justify-content: space-between">Admin settings <span style="font-size: 10px; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #E2F2F1; color: #0A5E5D">Admin only</span></div>
+      <a href="Admin.dc.html" aria-current="page" style="padding: 11px 12px; border-radius: 8px; background: #1B4256; color: #fff; font-weight: 600">Users</a>
+      <a href="AdminPhysios.dc.html" style="padding: 11px 12px; border-radius: 8px">Physiotherapists</a>
+      <a href="AdminServices.dc.html" style="padding: 11px 12px; border-radius: 8px">Services &amp; packages</a>
+      <a href="AdminClinic.dc.html" style="padding: 11px 12px; border-radius: 8px">Clinic details</a>
+    </nav>
+    <div style="margin-top: auto; font-size: 12px; color: #A9C4D1">Admin: [Admin name]</div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+      <header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #64748B; margin-bottom: 4px">Admin settings</div>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Users</h1>
+          <p style="margin: 6px 0 0; color: #475569; font-size: 15px; max-width: 640px">Accounts are created outside the billing system. Here you can edit details, change roles, reset passwords and disable access.</p>
+        </div>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #0A5E5D; background: #E2F2F1; padding: 6px 12px; border-radius: 999px">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path></svg>
+          Admin role only
+        </span>
+      </header>
+      <section style="background: #fff; border: 1px solid #DDE5EA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+        <div style="overflow-x: auto">
+          <table class="t" style="width: 100%; min-width: 760px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 24%">Name</th>
+                <th scope="col" style="width: 16%">Username</th>
+                <th scope="col" style="width: 12%">Role</th>
+                <th scope="col" style="width: 12%">Status</th>
+                <th scope="col" style="width: 18%">Last sign-in</th>
+                <th scope="col" style="width: 18%; text-align: right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{users}}" as="u" hint-placeholder-count="3">
+                <tr style="background: {{u.rowBg}}">
+                  <th scope="row" style="font-weight: 600">{{u.name}}</th>
+                  <td class="mono" style="color: #475569">{{u.username}}</td>
+                  <td><span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{u.roleBg}}; color: {{u.roleFg}}">{{u.role}}</span></td>
+                  <td><span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{u.statusBg}}; color: {{u.statusFg}}">{{u.status}}</span></td>
+                  <td style="color: #475569; font-size: 13px">{{u.last}}</td>
+                  <td style="text-align: right"><button type="button" class="btn" onClick="{{u.edit}}">Edit</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <form class="f" onSubmit="{{saveUser}}" style="margin: 0; padding: 18px; border-radius: 10px; background: #F6FAFA; border: 1px solid #D6E7E6; display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-size: 15px">Edit user · {{uf.name}}</h3>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+            <div><label for="u-name">Full name</label><input id="u-name" value="{{uf.name}}" onChange="{{uName}}"></div>
+            <div><label for="u-user">Username</label><input id="u-user" value="{{uf.username}}" readonly=""></div>
+            <div>
+              <label for="u-role">Role</label>
+              <select id="u-role" value="{{uf.role}}" onChange="{{uRole}}"><option>Cashier</option><option>Admin</option></select>
+            </div>
+            <div><label for="u-mob">Mobile</label><input id="u-mob" value="{{uf.mobile}}" onChange="{{uMobile}}"></div>
+            <div><label for="u-em">Email</label><input id="u-em" value="{{uf.email}}" onChange="{{uEmail}}"></div>
+            <div>
+              <label for="u-st">Status</label>
+              <select id="u-st" value="{{uf.status}}" onChange="{{uStatus}}"><option>Active</option><option>Disabled</option></select>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="submit" class="btn pri">Save changes</button>
+            <button type="button" class="btn" style="min-height: 44px">Send password reset</button>
+            <sc-if value="{{userSaved}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 13px; font-weight: 600; color: #0A5E5D">Saved</span></sc-if>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      users: [
+        { id: 1, name: '[Admin name]', username: 'admin01', role: 'Admin', status: 'Active', last: '20-12-2026 · 07:42', mobile: '+971 [number]', email: '[email]' },
+        { id: 2, name: '[Cashier 1]', username: 'cashier01', role: 'Cashier', status: 'Active', last: '19-12-2026 · 18:05', mobile: '+971 [number]', email: '[email]' },
+        { id: 3, name: '[Cashier 2]', username: 'cashier02', role: 'Cashier', status: 'Disabled', last: '02-11-2026 · 09:30', mobile: '+971 [number]', email: '[email]' }
+      ],
+      editUser: 2, uf: null, userSaved: false
+    };
+  }
+  userForm() {
+    if (this.state.uf) return this.state.uf;
+    const u = this.state.users.find((x) => x.id === this.state.editUser) || this.state.users[0];
+    return { name: u.name, username: u.username, role: u.role, mobile: u.mobile, email: u.email, status: u.status };
+  }
+  setUF(patch) { this.setState({ uf: { ...this.userForm(), ...patch }, userSaved: false }); }
+  renderVals() {
+    const s = this.state;
+    const uf = this.userForm();
+    const users = s.users.map((u) => ({
+      ...u,
+      rowBg: u.id === s.editUser ? '#F0F8F8' : '#FFFFFF',
+      roleBg: u.role === 'Admin' ? '#E6ECF7' : '#F1F5F9', roleFg: u.role === 'Admin' ? '#1E3A8A' : '#334155',
+      statusBg: u.status === 'Active' ? '#E2F2F1' : '#FDECEC', statusFg: u.status === 'Active' ? '#0A5E5D' : '#912018',
+      edit: () => this.setState({ editUser: u.id, uf: null, userSaved: false })
+    }));
+    return {
+      users, uf, userSaved: s.userSaved,
+      uName: (e) => this.setUF({ name: e.target.value }),
+      uRole: (e) => this.setUF({ role: e.target.value }),
+      uMobile: (e) => this.setUF({ mobile: e.target.value }),
+      uEmail: (e) => this.setUF({ email: e.target.value }),
+      uStatus: (e) => this.setUF({ status: e.target.value }),
+      saveUser: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        this.setState({ users: s.users.map((u) => u.id === s.editUser ? { ...u, ...uf } : u), uf: null, userSaved: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

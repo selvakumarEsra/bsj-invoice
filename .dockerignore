@@ -1,0 +1,14 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.sqlite3
+frontend/dist
+pixel-out
+design
+tools
+specs
+scripts
+.specship
+.git
+.env*

@@ -1,0 +1,57 @@
+/* Global + shared classes, copied from the design's <helmet> blocks. */
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F1E2B;background:#F4F7F8}
+a{color:#0E7C7B}a:hover{color:#0A5E5D}
+
+/* app screens (Main / Payment / Services) */
+.f label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.01em}
+.f input,.f select{width:100%;box-sizing:border-box;height:44px;border:1px solid #CBD5DC;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:#0F1E2B;background:#fff}
+.f input.auto,.f select.auto{background:#EEF6F6;border-color:#B5D6D5}
+.f input[readonly]{background:#F4F7F8;color:#475569}
+.grp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FA3B5;padding:0 12px;margin:14px 0 6px}
+.nav a{color:#D5E3EA;text-decoration:none}
+.nav a:hover{color:#fff}
+.steps a{text-decoration:none}
+.chip{font:inherit;cursor:pointer;min-height:40px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE5EA;border-radius:10px;font-size:14px}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E8EEF1;text-align:left;vertical-align:middle}
+.t thead th{background:#F4F7F8;font-size:12px;font-weight:600;color:#475569;letter-spacing:.02em}
+.t tfoot td,.t tfoot th{border-bottom:0;background:#FAFBFC}
+.mono{font-variant-numeric:tabular-nums}
+
+/* All patients + admin settings screens (Patients / Admin* artboards) */
+.adm .t th,.adm .t td{padding:11px 14px}
+.adm .t tbody tr:last-child td,.adm .t tbody tr:last-child th{border-bottom:0}
+.btn{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #CBD5DC;background:#fff;color:#334155;cursor:pointer}
+.btn.pri{background:#0E7C7B;border-color:#0E7C7B;color:#fff;min-height:44px;padding:0 18px;font-size:14px}
+.btn.del{color:#B42318;border-color:#F1C4C0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* login */
+.login .f label{font-size:13px;color:#334155;letter-spacing:normal}
+.login .f input{height:48px;padding:0 14px;font-size:15px}
+.login .f input:focus{outline:2px solid #0E7C7B;outline-offset:1px;border-color:#0E7C7B}
+
+/* bill copy (A4) */
+body.bill-body{color:#111827;background:#fff}
+.bill .t{border:1px solid #9CA3AF;border-radius:4px;font-size:13px}
+.bill .t th,.bill .t td{padding:9px 12px;border-bottom:1px solid #D1D5DB;text-align:left;vertical-align:baseline}
+.bill .t thead th{background:#E8F1F1;font-size:12px;font-weight:700;color:#0F2A3A;border-bottom:1px solid #9CA3AF;letter-spacing:normal}
+.bill .t tbody tr:last-child td,.bill .t tbody tr:last-child th{border-bottom:0}
+.kv{display:grid;grid-template-columns:118px 1fr;row-gap:7px;column-gap:8px;font-size:13px}
+.kv dt{color:#4B5563}.kv dd{margin:0;font-weight:600}
+.sum{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.sum span:first-child{color:#374151}
+
+.bill-toolbar{display:none}
+@media screen and (min-width:1000px){
+  body.bill-body{background:#E5EAED}
+  .bill-sheet{margin:24px auto;box-shadow:0 4px 24px rgba(15,42,58,.15)}
+  .bill-toolbar{display:flex;position:fixed;top:24px;left:24px;flex-direction:column;gap:8px;width:200px}
+  .bill-toolbar button,.bill-toolbar a{font:inherit;font-size:14px;font-weight:600;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;box-sizing:border-box}
+}
+@page{size:A4;margin:0}
+@media print{
+  body.bill-body{background:#fff}
+  .bill-toolbar{display:none!important}
+  .bill-sheet{margin:0!important;box-shadow:none!important}
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services & packages – Elite BSJ Admin</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F1E2B;background:#F4F7F8}
+a{color:#0E7C7B}a:hover{color:#0A5E5D}
+.f label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.01em}
+.f input,.f select{width:100%;box-sizing:border-box;height:44px;border:1px solid #CBD5DC;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:#0F1E2B;background:#fff}
+.f input[readonly]{background:#F4F7F8;color:#475569}
+.nav a{color:#D5E3EA;text-decoration:none}
+.nav a:hover{color:#fff}
+.grp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FA3B5;padding:0 12px;margin:14px 0 6px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE5EA;border-radius:10px;font-size:14px}
+.t th,.t td{padding:11px 14px;border-bottom:1px solid #E8EEF1;text-align:left;vertical-align:middle}
+.t thead th{background:#F4F7F8;font-size:12px;font-weight:600;color:#475569;letter-spacing:.02em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.mono{font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #CBD5DC;background:#fff;color:#334155;cursor:pointer}
+.btn.pri{background:#0E7C7B;border-color:#0E7C7B;color:#fff;min-height:44px;padding:0 18px;font-size:14px}
+.btn.del{color:#B42318;border-color:#F1C4C0}
+</style>
+</helmet>
+<div style="min-height: 1060px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <aside class="nav" style="flex: 1 1 220px; max-width: 100%; background: #0F2A3A; color: #fff; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <img src="./assets/6259827697d2d1f89bc8d82c9d595a37.png" alt="Elite BSJ logo" style="width: 48px; height: 48px; border-radius: 50%; display: block; flex: none">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Elite BSJ</div>
+        <div style="font-size: 12px; color: #A9C4D1">Ajman · Admin</div>
+      </div>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+      <div class="grp" style="margin-top: 0">Patients</div>
+      <a href="Patients.dc.html" style="padding: 11px 12px; border-radius: 8px">All patients</a>
+      <a href="Main.dc.html" style="padding: 11px 12px; border-radius: 8px">New registration</a>
+      <div class="grp">Visit &amp; billing</div>
+      <a href="Payment.dc.html" style="padding: 11px 12px; border-radius: 8px">Payment &amp; Insurance</a>
+      <a href="Services.dc.html" style="padding: 11px 12px; border-radius: 8px">Billing</a>
+      <a href="BillCopy.dc.html" style="padding: 11px 12px; border-radius: 8px">Bill copies</a>
+      <div class="grp" style="display: flex; align-items: center; justify-content: space-between">Admin settings <span style="font-size: 10px; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #E2F2F1; color: #0A5E5D">Admin only</span></div>
+      <a href="Admin.dc.html" style="padding: 11px 12px; border-radius: 8px">Users</a>
+      <a href="AdminPhysios.dc.html" style="padding: 11px 12px; border-radius: 8px">Physiotherapists</a>
+      <a href="AdminServices.dc.html" aria-current="page" style="padding: 11px 12px; border-radius: 8px; background: #1B4256; color: #fff; font-weight: 600">Services &amp; packages</a>
+      <a href="AdminClinic.dc.html" style="padding: 11px 12px; border-radius: 8px">Clinic details</a>
+    </nav>
+    <div style="margin-top: auto; font-size: 12px; color: #A9C4D1">Admin: [Admin name]</div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+      <header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #64748B; margin-bottom: 4px">Admin settings</div>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Services &amp; packages</h1>
+          <p style="margin: 6px 0 0; color: #475569; font-size: 15px; max-width: 640px">Services marked "Quick add" appear as buttons under "What was done today". All active services appear in the "Add a service" list.</p>
+        </div>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #0A5E5D; background: #E2F2F1; padding: 6px 12px; border-radius: 999px">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path></svg>
+          Admin role only
+        </span>
+      </header>
+      <section style="background: #fff; border: 1px solid #DDE5EA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+        <div style="overflow-x: auto">
+          <table class="t" style="width: 100%; min-width: 820px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 12%">Code</th>
+                <th scope="col" style="width: 32%">Service name (on bill)</th>
+                <th scope="col" style="width: 12%">Type</th>
+                <th scope="col" style="width: 12%; text-align: right">Rate (AED)</th>
+                <th scope="col" style="width: 12%">Quick add</th>
+                <th scope="col" style="width: 20%; text-align: right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{services}}" as="s" hint-placeholder-count="4">
+                <tr style="background: {{s.rowBg}}">
+                  <td class="mono" style="color: #475569">{{s.code}}</td>
+                  <th scope="row" style="font-weight: 600">{{s.name}}</th>
+                  <td>{{s.typeLabel}}</td>
+                  <td class="mono" style="text-align: right">{{s.rateS}}</td>
+                  <td><span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: {{s.qaBg}}; color: {{s.qaFg}}">{{s.qaLabel}}</span></td>
+                  <td style="text-align: right">
+                    <div style="display: inline-flex; gap: 6px">
+                      <button type="button" class="btn" onClick="{{s.edit}}">Edit</button>
+                      <button type="button" class="btn del" onClick="{{s.remove}}" aria-label="Remove {{s.name}}">Remove</button>
+                    </div>
+                  </td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <form class="f" onSubmit="{{saveService}}" style="margin: 0; padding: 18px; border-radius: 10px; background: #F6FAFA; border: 1px solid #D6E7E6; display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-size: 15px">{{sfTitle}}</h3>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end">
+            <div><label for="s-code">Service code</label><input id="s-code" value="{{sf.code}}" onChange="{{sCode}}" placeholder="e.g. PT-DN"></div>
+            <div style="grid-column: span 3"><label for="s-name">Service name (printed on bill)</label><input id="s-name" value="{{sf.name}}" onChange="{{sName}}" placeholder="e.g. Dry Needling Session"></div>
+            <div>
+              <label for="s-type">Type</label>
+              <select id="s-type" value="{{sf.type}}" onChange="{{sType}}"><option value="single">Single session</option><option value="package">Package</option></select>
+            </div>
+            <div><label for="s-sess">Sessions in package</label><input id="s-sess" type="number" min="1" value="{{sf.sessions}}" onChange="{{sSess}}"></div>
+            <div><label for="s-rate">Rate (AED)</label><input id="s-rate" type="number" min="0" step="0.01" value="{{sf.rate}}" onChange="{{sRate}}"></div>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #334155; margin: 0; min-height: 44px; cursor: pointer">
+              <input type="checkbox" checked="{{sf.quick}}" onChange="{{sQuick}}" style="width: 18px; height: 18px; margin: 0; accent-color: #0E7C7B">
+              Show as quick add
+            </label>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <button type="submit" class="btn pri">{{sfButton}}</button>
+            <sc-if value="{{editingService}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" style="min-height: 44px" onClick="{{cancelService}}">Cancel</button></sc-if>
+            <sc-if value="{{sError}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #B42318">{{sError}}</span></sc-if>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.nid = 100;
+    this.state = {
+      services: [
+        { id: 1, code: 'PT-ASMT', name: 'Physiotherapy – Initial Assessment', type: 'single', sessions: 1, rate: 150, quick: true },
+        { id: 2, code: 'PT-MTR', name: 'Manual Therapy & Rehab Session', type: 'single', sessions: 1, rate: 100, quick: true },
+        { id: 3, code: 'PT-ELEC', name: 'Electrotherapy / Modality Treatment', type: 'single', sessions: 1, rate: 80, quick: true },
+        { id: 4, code: 'PT-PKG6', name: 'Physiotherapy Package – 6 Sessions', type: 'package', sessions: 6, rate: 540, quick: true },
+        { id: 5, code: 'PT-PKG10', name: 'Physiotherapy Package – 10 Sessions', type: 'package', sessions: 10, rate: 850, quick: false }
+      ],
+      editService: null, sf: this.blankService(), sError: ''
+    };
+  }
+  blankService() { return { code: '', name: '', type: 'single', sessions: '1', rate: '', quick: true }; }
+  setSF(patch) { this.setState({ sf: { ...this.state.sf, ...patch }, sError: '' }); }
+  renderVals() {
+    const s = this.state;
+    const services = s.services.map((v) => ({
+      ...v,
+      rowBg: v.id === s.editService ? '#F0F8F8' : '#FFFFFF',
+      typeLabel: v.type === 'package' ? 'Package · ' + v.sessions : 'Session',
+      rateS: v.rate.toFixed(2),
+      qaLabel: v.quick ? 'Yes' : 'No', qaBg: v.quick ? '#E2F2F1' : '#F1F5F9', qaFg: v.quick ? '#0A5E5D' : '#475569',
+      edit: () => this.setState({ editService: v.id, sf: { code: v.code, name: v.name, type: v.type, sessions: String(v.sessions), rate: String(v.rate), quick: v.quick }, sError: '' }),
+      remove: () => this.setState({ services: s.services.filter((x) => x.id !== v.id), editService: s.editService === v.id ? null : s.editService })
+    }));
+    return {
+      services, sf: s.sf, sError: s.sError,
+      editingService: s.editService !== null,
+      sfTitle: s.editService !== null ? 'Edit service' : 'Add a service or package',
+      sfButton: s.editService !== null ? 'Save service' : '+ Add service',
+      sCode: (e) => this.setSF({ code: e.target.value }),
+      sName: (e) => this.setSF({ name: e.target.value }),
+      sType: (e) => this.setSF({ type: e.target.value, sessions: e.target.value === 'single' ? '1' : s.sf.sessions }),
+      sSess: (e) => this.setSF({ sessions: e.target.value }),
+      sRate: (e) => this.setSF({ rate: e.target.value }),
+      sQuick: (e) => this.setSF({ quick: e.target.checked }),
+      cancelService: () => this.setState({ editService: null, sf: this.blankService(), sError: '' }),
+      saveService: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = s.sf, rate = Number(f.rate), sess = Number(f.sessions);
+        if (!f.code.trim() || !f.name.trim()) { this.setState({ sError: 'Enter a code and a name.' }); return; }
+        if (f.rate === '' || !(rate >= 0)) { this.setState({ sError: 'Enter a rate in AED.' }); return; }
+        if (!(sess >= 1) || Math.floor(sess) !== sess) { this.setState({ sError: 'Sessions must be a whole number, 1 or more.' }); return; }
+        const dup = s.services.find((x) => x.code.toLowerCase() === f.code.trim().toLowerCase() && x.id !== s.editService);
+        if (dup) { this.setState({ sError: 'That code is already used by ' + dup.name + '.' }); return; }
+        const rec = { code: f.code.trim().toUpperCase(), name: f.name.trim(), type: f.type, sessions: f.type === 'single' ? 1 : sess, rate, quick: !!f.quick };
+        const list = s.editService !== null ? s.services.map((x) => x.id === s.editService ? { ...x, ...rec } : x) : [...s.services, { id: this.nid++, ...rec }];
+        this.setState({ services: list, editService: null, sf: this.blankService(), sError: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

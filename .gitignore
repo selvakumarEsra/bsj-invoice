@@ -1,0 +1,12 @@
+node_modules/
+frontend/dist/
+backend/.venv/
+__pycache__/
+*.sqlite3
+pixel-out/
+.pytest_cache/
+.DS_Store
+.env
+.env.release
+.specship/session/
+.specship/statusline.json

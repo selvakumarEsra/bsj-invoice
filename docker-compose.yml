@@ -1,0 +1,44 @@
+# Production stack for Coolify (Docker Compose build pack) — REQ-BSJ-015.
+# Coolify generates SERVICE_USER_* / SERVICE_PASSWORD_* and the public domain (SERVICE_FQDN_APP_8000),
+# and routes HTTPS to the app's port 8000. Locally: cp .env.example .env, then
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      - SERVICE_FQDN_APP_8000
+      - DATABASE_URL=postgresql+psycopg://${SERVICE_USER_POSTGRES}:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/${POSTGRES_DB:-bsj}
+      - BSJ_ADMIN_USERNAME=${BSJ_ADMIN_USERNAME:-admin}
+      - BSJ_ADMIN_PASSWORD=${BSJ_ADMIN_PASSWORD:?Set BSJ_ADMIN_PASSWORD (8+ characters) for the first admin account}
+      - BSJ_ADMIN_NAME=${BSJ_ADMIN_NAME:-Administrator}
+      - BSJ_SECURE_COOKIES=${BSJ_SECURE_COOKIES:-1}
+      - BSJ_NO_DEMO_USER=1
+      - BSJ_SAMPLE_DATA=${BSJ_SAMPLE_DATA:-0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${SERVICE_USER_POSTGRES}
+      - POSTGRES_PASSWORD=${SERVICE_PASSWORD_POSTGRES}
+      - POSTGRES_DB=${POSTGRES_DB:-bsj}
+    volumes:
+      - bsj-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bsj-pgdata:

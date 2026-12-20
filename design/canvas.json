@@ -1,0 +1,141 @@
+{
+  "artboards": [
+    {
+      "file": "Login.dc.html",
+      "x": -1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "0 · Cashier sign in",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "title": "1 · New registration",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Payment.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1320,
+      "title": "2 · Payment mode & Insurance",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Services.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "title": "3 · Services & Bill calculation",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "BillCopy.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 794,
+      "h": 1123,
+      "title": "4 · Tax Invoice / Bill Copy (A4)"
+    },
+    {
+      "file": "Admin.dc.html",
+      "x": 0,
+      "y": 1720,
+      "w": 1440,
+      "h": 960,
+      "title": "Admin · Users",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Patients.dc.html",
+      "x": -1520,
+      "y": 1440,
+      "w": 1440,
+      "h": 1700,
+      "title": "Patients · All patients (search & edit)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AdminPhysios.dc.html",
+      "x": 1520,
+      "y": 1720,
+      "w": 1440,
+      "h": 860,
+      "title": "Admin · Physiotherapists",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AdminServices.dc.html",
+      "x": 3040,
+      "y": 1720,
+      "w": 1440,
+      "h": 1060,
+      "title": "Admin · Services & packages",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AdminClinic.dc.html",
+      "x": 4560,
+      "y": 1720,
+      "w": 1440,
+      "h": 820,
+      "title": "Admin · Clinic details",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "title",
+      "x": -1520,
+      "y": -300,
+      "w": 240,
+      "maxW": 6874,
+      "text": "Elite BSJ · Sign in → Patient intake → Payment → Services → Bill copy",
+      "kind": "title1"
+    },
+    {
+      "id": "assume",
+      "x": 5434,
+      "y": 0,
+      "w": 380,
+      "text": "Sample data only: patient, prices and insurer picks are placeholders to show the layout and the maths.\n\nStill needed from the clinic: logo, TRN, P.O. Box, phone/WhatsApp, email, real service codes and rates, VAT decision (0% or 5%).\n\nCash stays the default in the product. Screen 2 opens on Insurance + co-pay here so the insurer → TPA → tier picker is visible; press Play and click Cash to see it collapse.",
+      "fill": "orange"
+    },
+    {
+      "id": "admin",
+      "x": 6080,
+      "y": 1720,
+      "w": 400,
+      "text": "Admin settings pages are shown only to users with the Admin role. Each menu item is its own page.\n\nOn the front-desk screens, set the Tweak \"role\" to admin to see the Admin settings group in the left menu; cashiers never see it.\n\nIn the real system, physiotherapists added here fill the doctor dropdowns, services marked Quick add become the buttons under \"What was done today\", and clinic details print in the bill footer. (In this design each screen keeps its own sample data.)",
+      "fill": "blue"
+    },
+    {
+      "id": "adminTitle",
+      "x": 0,
+      "y": 1440,
+      "w": 240,
+      "maxW": 5994,
+      "text": "Admin settings · Admin role only",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

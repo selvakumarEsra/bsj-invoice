@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Services &amp; Bill calculation – Elite BSJ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F1E2B;background:#F4F7F8}
+a{color:#0E7C7B}a:hover{color:#0A5E5D}
+.f label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.01em}
+.f input,.f select{width:100%;box-sizing:border-box;height:44px;border:1px solid #CBD5DC;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:#0F1E2B;background:#fff}
+.nav a{color:#D5E3EA;text-decoration:none}
+.nav a:hover{color:#fff}
+.grp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FA3B5;padding:0 12px;margin:14px 0 6px}
+.steps a{text-decoration:none}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE5EA;border-radius:10px;font-size:14px}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #E8EEF1;text-align:left;vertical-align:middle}
+.t thead th{background:#F4F7F8;font-size:12px;font-weight:600;color:#475569;letter-spacing:.02em}
+.t tfoot td,.t tfoot th{border-bottom:0;background:#FAFBFC}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="min-height: 1240px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <aside class="nav" style="flex: 1 1 220px; max-width: 100%; background: #0F2A3A; color: #fff; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <img src="./assets/6259827697d2d1f89bc8d82c9d595a37.png" alt="Elite BSJ logo" style="width: 48px; height: 48px; border-radius: 50%; display: block; flex: none">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Elite BSJ</div>
+        <div style="font-size: 12px; color: #A9C4D1">Ajman · Front desk</div>
+      </div>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+      <div class="grp" style="margin-top: 0">Patients</div>
+      <a href="Patients.dc.html" style="padding: 11px 12px; border-radius: 8px">All patients</a>
+      <a href="Main.dc.html" style="padding: 11px 12px; border-radius: 8px">New registration</a>
+      <div class="grp">Visit &amp; billing</div>
+      <a href="Payment.dc.html" style="padding: 11px 12px; border-radius: 8px">Payment &amp; Insurance</a>
+      <a href="Services.dc.html" aria-current="page" style="padding: 11px 12px; border-radius: 8px; background: #1B4256; color: #fff; font-weight: 600">Billing</a>
+      <a href="BillCopy.dc.html" style="padding: 11px 12px; border-radius: 8px">Bill copies</a>
+      <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <div class="grp" style="display: flex; align-items: center; justify-content: space-between">Admin settings <span style="font-size: 10px; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #E2F2F1; color: #0A5E5D">Admin only</span></div>
+          <a href="Admin.dc.html" style="padding: 11px 12px; border-radius: 8px">Users</a>
+          <a href="AdminPhysios.dc.html" style="padding: 11px 12px; border-radius: 8px">Physiotherapists</a>
+          <a href="AdminServices.dc.html" style="padding: 11px 12px; border-radius: 8px">Services &amp; packages</a>
+          <a href="AdminClinic.dc.html" style="padding: 11px 12px; border-radius: 8px">Clinic details</a>
+        </div>
+      </sc-if>
+    </nav>
+    <div style="margin-top: auto; font-size: 12px; color: #A9C4D1">{{roleLabel}}</div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 40px; box-sizing: border-box">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+      <nav class="steps" aria-label="Visit steps" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600">
+        <a href="Main.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #E2F2F1; color: #0A5E5D">✓ 1 · Patient details</a>
+        <a href="Payment.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #E2F2F1; color: #0A5E5D">✓ 2 · Cash / Insurance</a>
+        <a href="Services.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #0E7C7B; color: #fff">3 · Services &amp; bill</a>
+        <a href="BillCopy.dc.html" style="padding: 8px 14px; border-radius: 999px; background: #fff; color: #334155; border: 1px solid #D5DEE3">4 · Bill copy</a>
+      </nav>
+
+      <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Services &amp; bill</h1>
+          <p style="margin: 6px 0 0; color: #475569; font-size: 15px">Ahmed Khalil Rahman · EBSJ-PT-00412 · <strong style="color: #0A5E5D">Cash (self-pay)</strong> · Encounter EBSJ/26-27/ENC-00981</p>
+        </div>
+        <div class="f" style="width: 300px; max-width: 100%">
+          <label for="doc">Doctor / Physiotherapist</label>
+          <select id="doc" value="{{doctor}}" onChange="{{onDoctor}}">
+            <option value="">Choose doctor…</option>
+            <option>[Physiotherapist 1] – Physiotherapy</option>
+            <option>[Physiotherapist 2] – Physiotherapy</option>
+            <option>[Doctor name] – Orthopaedics</option>
+            <option>[Doctor name] – Spine</option>
+          </select>
+        </div>
+      </header>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <section style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #fff; border: 1px solid #DDE5EA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+              <h2 style="margin: 0; font-size: 17px">What was done today</h2>
+              <span style="font-size: 13px; color: #64748B">Quick add</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{presets}}" as="p" hint-placeholder-count="4">
+                <button type="button" onClick="{{p.add}}" style="font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px dashed #8FB9B8; background: #F4FAFA; color: #0A5E5D; cursor: pointer">+ {{p.short}}</button>
+              </sc-for>
+            </div>
+            <div style="overflow-x: auto">
+              <table class="t" style="width: 100%; min-width: 660px">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 13%">Code</th>
+                    <th scope="col" style="width: 35%">Service</th>
+                    <th scope="col" style="width: 8%; text-align: center">Qty</th>
+                    <th scope="col" style="width: 12%; text-align: right">Rate (AED)</th>
+                    <th scope="col" style="width: 11%; text-align: right">Discount</th>
+                    <th scope="col" style="width: 13%; text-align: right">Line total</th>
+                    <th scope="col" style="width: 8%"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+                    <tr>
+                      <td style="color: #64748B">{{it.code}}</td>
+                      <th scope="row" style="font-weight: 600">{{it.desc}}</th>
+                      <td class="mono" style="text-align: center">{{it.qty}}</td>
+                      <td class="mono" style="text-align: right">{{it.rateS}}</td>
+                      <td class="mono" style="text-align: right">{{it.discS}}</td>
+                      <td class="mono" style="text-align: right; font-weight: 600">{{it.totalS}}</td>
+                      <td style="text-align: right">
+                        <button type="button" onClick="{{it.remove}}" aria-label="Remove {{it.desc}}" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #E2E8F0; background: #fff; color: #64748B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+                          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg>
+                        </button>
+                      </td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td><br></td>
+                    <th scope="row" style="font-weight: 700">Subtotal · {{count}} items</th>
+                    <td><br></td>
+                    <td><br></td>
+                    <td><br></td>
+                    <td class="mono" style="text-align: right; font-weight: 700">{{subS}}</td>
+                    <td><br></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <form onSubmit="{{onAdd}}" style="margin: 0; padding: 16px; border-radius: 10px; background: #F6FAFA; border: 1px solid #D6E7E6; display: flex; flex-direction: column; gap: 14px">
+              <h3 style="margin: 0; font-size: 15px">Add a service</h3>
+              <div class="f" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end">
+                <div style="grid-column: span 2">
+                  <label for="svc">Service type</label>
+                  <select id="svc" value="{{form.type}}" onChange="{{onType}}">
+                    <option value="ASMT">Physiotherapy – Initial Assessment</option>
+                    <option value="MTR">Manual Therapy &amp; Rehab Session</option>
+                    <option value="ELEC">Electrotherapy / Modality Treatment</option>
+                    <option value="PKG">Session package (6 sessions)</option>
+                    <option value="OTHER">Other (type below)</option>
+                  </select>
+                </div>
+                <div style="grid-column: span 2">
+                  <label for="desc">Description on bill</label>
+                  <input id="desc" value="{{form.desc}}" onChange="{{onDesc}}" placeholder="e.g. Dry needling">
+                </div>
+                <div><label for="q">Quantity</label><input id="q" type="number" min="1" value="{{form.qty}}" onChange="{{onQty}}"></div>
+                <div><label for="r">Rate (AED)</label><input id="r" type="number" min="0" step="0.01" value="{{form.rate}}" onChange="{{onRate}}"></div>
+                <div><label for="d">Discount (AED)</label><input id="d" type="number" min="0" step="0.01" value="{{form.disc}}" onChange="{{onDisc}}"></div>
+                <button type="submit" style="height: 44px; border-radius: 8px; border: 0; background: #0E7C7B; color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">+ Add to bill</button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px">
+                <span style="color: #475569">Line total: <strong class="mono" style="color: #0F1E2B">AED {{formTotal}}</strong></span>
+                <sc-if value="{{error}}" hint-placeholder-val="{{ false }}"><span role="alert" style="color: #B42318; font-weight: 600">{{error}}</span></sc-if>
+              </div>
+            </form>
+          </div>
+
+          <div style="background: #fff; border: 1px solid #DDE5EA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+            <h2 style="margin: 0; font-size: 17px">Payment received now</h2>
+            <div role="group" aria-label="Payment method" style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" aria-pressed="true" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #0E7C7B; background: #0E7C7B; color: #fff; cursor: pointer">Cash</button>
+              <button type="button" aria-pressed="false" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #CBD5DC; background: #fff; color: #334155; cursor: pointer">Card</button>
+              <button type="button" aria-pressed="false" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #CBD5DC; background: #fff; color: #334155; cursor: pointer">Bank transfer</button>
+              <button type="button" aria-pressed="false" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #CBD5DC; background: #fff; color: #334155; cursor: pointer">Online link</button>
+            </div>
+            <div class="f" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+              <div><label for="amt">Amount paid now (AED)</label><input id="amt" value="{{paidNow}}"></div>
+              <div><label for="ref">Reference <span style="font-weight: 500; color: #64748B">(card / transfer)</span></label><input id="ref" placeholder="Last 4 digits or transfer ref"></div>
+            </div>
+            <div style="font-size: 14px; color: #334155; background: #F4F7F8; border-radius: 8px; padding: 12px 14px"><span style="color: #64748B">In words:</span> <strong>{{words}}</strong></div>
+          </div>
+        </section>
+
+        <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section style="background: #fff; border: 1px solid #DDE5EA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0 0 8px; font-size: 17px">Bill summary</h2>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14px">
+                <span style="color: #475569">{{r.label}}</span><span class="mono" style="font-weight: 600">{{r.value}}</span>
+              </div>
+            </sc-for>
+            <div style="border-top: 1px solid #E5ECEF; margin-top: 6px; padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline">
+              <span style="font-weight: 700">Patient payable</span>
+              <span class="mono" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">{{patientPayable}}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px"><span style="color: #475569">Paid now</span><span class="mono" style="font-weight: 600">{{paidNowAed}}</span></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; margin-top: 4px; border-radius: 8px; background: #E2F2F1; color: #0A5E5D; font-weight: 700">
+              <span>Patient balance due</span><span class="mono">AED 0.00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; color: #64748B"><span>Payer balance due</span><span class="mono">AED 0.00</span></div>
+          </section>
+          <a href="BillCopy.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 10px; background: #0E7C7B; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none">
+            Save &amp; create bill copy
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="Payment.dc.html" style="text-align: center; font-size: 14px; font-weight: 600; padding: 10px">Back to payment mode</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["cashier","admin"],"default":"cashier"},"vatRate":{"editor":"enum","options":["0","5"],"default":"0","unit":"%"},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.presetMap = {
+      ASMT: { code: 'PT-ASMT', desc: 'Physiotherapy – Initial Assessment', short: 'Initial assessment', rate: 150 },
+      MTR: { code: 'PT-MTR', desc: 'Manual Therapy & Rehab Session', short: 'Manual therapy & rehab', rate: 100 },
+      ELEC: { code: 'PT-ELEC', desc: 'Electrotherapy / Modality Treatment', short: 'Electrotherapy / modality', rate: 80 },
+      PKG: { code: 'PT-PKG6', desc: 'Physiotherapy Package – 6 Sessions', short: 'Session package', rate: 540 },
+      OTHER: { code: 'PT-OTH', desc: '', short: 'Other', rate: 0 }
+    };
+    this.nextId = 3;
+    this.state = {
+      doctor: '[Physiotherapist 1] – Physiotherapy',
+      items: [
+        { id: 1, code: 'PT-ASMT', desc: 'Physiotherapy – Initial Assessment', qty: 1, rate: 150, disc: 0 },
+        { id: 2, code: 'PT-MTR', desc: 'Manual Therapy & Rehab Session', qty: 1, rate: 100, disc: 0 }
+      ],
+      form: this.blankForm('ELEC'),
+      error: ''
+    };
+  }
+  blankForm(type) {
+    const p = this.presetMap[type];
+    return { type, desc: p.desc, qty: '1', rate: String(p.rate), disc: '0' };
+  }
+  setForm(patch) { this.setState({ form: { ...this.state.form, ...patch }, error: '' }); }
+  addItem(code, desc, qty, rate, disc) {
+    const item = { id: this.nextId++, code, desc, qty, rate, disc };
+    this.setState({ items: [...this.state.items, item] });
+  }
+  words(n) {
+    const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    const under1000 = (x) => {
+      let s = '';
+      if (x >= 100) { s += ones[Math.floor(x / 100)] + ' Hundred'; x %= 100; if (x) s += ' '; }
+      if (x >= 20) { s += tens[Math.floor(x / 10)]; if (x % 10) s += '-' + ones[x % 10]; }
+      else if (x) s += ones[x];
+      return s;
+    };
+    const whole = Math.floor(n);
+    const fils = Math.round((n - whole) * 100);
+    let s = whole >= 1000 ? under1000(Math.floor(whole / 1000)) + ' Thousand ' + under1000(whole % 1000) : under1000(whole);
+    s = 'AED ' + (s.trim() || 'Zero');
+    if (fils) s += ' and ' + under1000(fils) + ' Fils';
+    return s + ' only';
+  }
+  baseVals() {
+    const rate = Number(this.props.vatRate ?? '0');
+    const aed = (v) => 'AED ' + v.toFixed(2);
+    const f = this.state.form;
+    const lineTotal = (it) => Math.max(0, it.qty * it.rate - it.disc);
+    const items = this.state.items.map((it) => ({
+      ...it,
+      rateS: it.rate.toFixed(2),
+      discS: it.disc.toFixed(2),
+      totalS: lineTotal(it).toFixed(2),
+      remove: () => this.setState({ items: this.state.items.filter((x) => x.id !== it.id) })
+    }));
+    const sub = this.state.items.reduce((s, it) => s + lineTotal(it), 0);
+    const tax = Math.round(sub * rate) / 100;
+    const payable = sub + tax;
+    const presets = ['ASMT', 'MTR', 'ELEC', 'PKG'].map((k) => {
+      const p = this.presetMap[k];
+      return { short: p.short, add: () => this.addItem(p.code, p.desc, 1, p.rate, 0) };
+    });
+    const fq = Number(f.qty), fr = Number(f.rate), fd = Number(f.disc) || 0;
+    const formTotal = Math.max(0, (fq || 0) * (fr || 0) - fd).toFixed(2);
+    return {
+      doctor: this.state.doctor,
+      onDoctor: (e) => this.setState({ doctor: e.target.value }),
+      presets, items,
+      count: String(items.length),
+      subS: sub.toFixed(2),
+      form: f,
+      formTotal,
+      error: this.state.error,
+      onType: (e) => this.setState({ form: this.blankForm(e.target.value), error: '' }),
+      onDesc: (e) => this.setForm({ desc: e.target.value }),
+      onQty: (e) => this.setForm({ qty: e.target.value }),
+      onRate: (e) => this.setForm({ rate: e.target.value }),
+      onDisc: (e) => this.setForm({ disc: e.target.value }),
+      onAdd: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!f.desc.trim()) { this.setState({ error: 'Add a description for the bill.' }); return; }
+        if (!(fq >= 1) || Math.floor(fq) !== fq) { this.setState({ error: 'Quantity must be a whole number, 1 or more.' }); return; }
+        if (!(fr >= 0) || f.rate === '') { this.setState({ error: 'Enter a rate in AED.' }); return; }
+        if (fd < 0 || fd > fq * fr) { this.setState({ error: 'Discount can’t be more than the line amount.' }); return; }
+        this.addItem(this.presetMap[f.type].code, f.desc.trim(), fq, fr, fd);
+        this.setState({ form: this.blankForm(f.type), error: '' });
+      },
+      rows: [
+        { label: 'Subtotal', value: aed(sub) },
+        { label: 'Deductible', value: aed(0) },
+        { label: 'Co-pay', value: aed(0) },
+        { label: 'Admin charge', value: aed(0) },
+        { label: 'Self-pay', value: aed(sub) },
+        { label: 'Tax (VAT ' + rate + '%)', value: aed(tax) },
+        { label: 'Payer payable', value: aed(0) }
+      ],
+      patientPayable: aed(payable),
+      paidNow: payable.toFixed(2),
+      paidNowAed: aed(payable),
+      words: this.words(payable)
+    };
+  }
+  renderVals() {
+    const admin = (this.props.role ?? 'cashier') === 'admin';
+    return { ...this.baseVals(), isAdmin: admin, roleLabel: admin ? 'Admin: [Admin name]' : 'Cashier: [Cashier name]' };
+  }
+}
+</script>
+</body>
+</html>

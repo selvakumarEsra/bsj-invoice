@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinic details – Elite BSJ Admin</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F1E2B;background:#F4F7F8}
+a{color:#0E7C7B}a:hover{color:#0A5E5D}
+.f label{display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;letter-spacing:.01em}
+.f input,.f select{width:100%;box-sizing:border-box;height:44px;border:1px solid #CBD5DC;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:#0F1E2B;background:#fff}
+.f input[readonly]{background:#F4F7F8;color:#475569}
+.nav a{color:#D5E3EA;text-decoration:none}
+.nav a:hover{color:#fff}
+.grp{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FA3B5;padding:0 12px;margin:14px 0 6px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #DDE5EA;border-radius:10px;font-size:14px}
+.t th,.t td{padding:11px 14px;border-bottom:1px solid #E8EEF1;text-align:left;vertical-align:middle}
+.t thead th{background:#F4F7F8;font-size:12px;font-weight:600;color:#475569;letter-spacing:.02em}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.mono{font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #CBD5DC;background:#fff;color:#334155;cursor:pointer}
+.btn.pri{background:#0E7C7B;border-color:#0E7C7B;color:#fff;min-height:44px;padding:0 18px;font-size:14px}
+.btn.del{color:#B42318;border-color:#F1C4C0}
+</style>
+</helmet>
+<div style="min-height: 820px; display: flex; flex-wrap: wrap; align-items: stretch">
+  <aside class="nav" style="flex: 1 1 220px; max-width: 100%; background: #0F2A3A; color: #fff; padding: 24px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <img src="./assets/6259827697d2d1f89bc8d82c9d595a37.png" alt="Elite BSJ logo" style="width: 48px; height: 48px; border-radius: 50%; display: block; flex: none">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Elite BSJ</div>
+        <div style="font-size: 12px; color: #A9C4D1">Ajman · Admin</div>
+      </div>
+    </div>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+      <div class="grp" style="margin-top: 0">Patients</div>
+      <a href="Patients.dc.html" style="padding: 11px 12px; border-radius: 8px">All patients</a>
+      <a href="Main.dc.html" style="padding: 11px 12px; border-radius: 8px">New registration</a>
+      <div class="grp">Visit &amp; billing</div>
+      <a href="Payment.dc.html" style="padding: 11px 12px; border-radius: 8px">Payment &amp; Insurance</a>
+      <a href="Services.dc.html" style="padding: 11px 12px; border-radius: 8px">Billing</a>
+      <a href="BillCopy.dc.html" style="padding: 11px 12px; border-radius: 8px">Bill copies</a>
+      <div class="grp" style="display: flex; align-items: center; justify-content: space-between">Admin settings <span style="font-size: 10px; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: #E2F2F1; color: #0A5E5D">Admin only</span></div>
+      <a href="Admin.dc.html" style="padding: 11px 12px; border-radius: 8px">Users</a>
+      <a href="AdminPhysios.dc.html" style="padding: 11px 12px; border-radius: 8px">Physiotherapists</a>
+      <a href="AdminServices.dc.html" style="padding: 11px 12px; border-radius: 8px">Services &amp; packages</a>
+      <a href="AdminClinic.dc.html" aria-current="page" style="padding: 11px 12px; border-radius: 8px; background: #1B4256; color: #fff; font-weight: 600">Clinic details</a>
+    </nav>
+    <div style="margin-top: auto; font-size: 12px; color: #A9C4D1">Admin: [Admin name]</div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+      <header style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #64748B; margin-bottom: 4px">Admin settings</div>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.15">Clinic details</h1>
+          <p style="margin: 6px 0 0; color: #475569; font-size: 15px; max-width: 640px">Printed in the footer of every tax invoice / bill copy.</p>
+        </div>
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #0A5E5D; background: #E2F2F1; padding: 6px 12px; border-radius: 999px">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path></svg>
+          Admin role only
+        </span>
+      </header>
+      <section style="background: #fff; border: 1px solid #DDE5EA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+          <div class="f" style="flex: 3 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <div style="grid-column: 1 / -1"><label for="c-name">Clinic name</label><input id="c-name" value="{{clinic.name}}" onChange="{{cName}}"></div>
+            <div style="grid-column: 1 / -1"><label for="c-street">Street / area</label><input id="c-street" value="{{clinic.street}}" onChange="{{cStreet}}" placeholder="Building, street, area"></div>
+            <div><label for="c-em">Emirate</label><input id="c-em" value="{{clinic.emirate}}" onChange="{{cEmirate}}"></div>
+            <div><label for="c-po">P.O. Box</label><input id="c-po" value="{{clinic.po}}" onChange="{{cPo}}" placeholder="P.O. Box number"></div>
+            <div><label for="c-trn">TRN</label><input id="c-trn" value="{{clinic.trn}}" onChange="{{cTrn}}" placeholder="15-digit TRN"></div>
+            <div><label for="c-ph">Phone / WhatsApp</label><input id="c-ph" value="{{clinic.phone}}" onChange="{{cPhone}}" placeholder="+971"></div>
+            <div><label for="c-mail">Email</label><input id="c-mail" value="{{clinic.email}}" onChange="{{cEmail}}" placeholder="billing@clinic.ae"></div>
+            <div style="grid-column: 1 / -1"><button type="button" class="btn pri">Save clinic details</button></div>
+          </div>
+          <div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #64748B">Bill footer preview</div>
+            <div style="border: 1px solid #D1D5DB; border-top: 2px solid #0F2A3A; border-radius: 6px; padding: 14px; font-size: 12px; line-height: 1.6; color: #374151; background: #fff">
+              <div style="font-weight: 700; color: #0F2A3A">{{clinic.name}}</div>
+              <div>{{footerLine1}}</div>
+              <div>{{footerLine2}}</div>
+              <div style="color: #64748B">TRN: {{trnShow}}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { clinic: { name: 'Elite Bone, Spine, Joint and Physiotherapy Center', street: 'Office#208, Second Floor, Masfoot Plaza B, Sheikh Rashid Bin Humeed St - Al Bustan - Liwara 1', emirate: 'Ajman, UAE', po: '', trn: '', phone: '+971 563 828 959', email: 'info@bsjclinic.com' } };
+  }
+  setC(patch) { this.setState({ clinic: { ...this.state.clinic, ...patch } }); }
+  renderVals() {
+    const c = this.state.clinic;
+    const or = (v, ph) => (v && v.trim()) ? v.trim() : ph;
+    return {
+      clinic: c,
+      cName: (e) => this.setC({ name: e.target.value }),
+      cStreet: (e) => this.setC({ street: e.target.value }),
+      cEmirate: (e) => this.setC({ emirate: e.target.value }),
+      cPo: (e) => this.setC({ po: e.target.value }),
+      cTrn: (e) => this.setC({ trn: e.target.value }),
+      cPhone: (e) => this.setC({ phone: e.target.value }),
+      cEmail: (e) => this.setC({ email: e.target.value }),
+      footerLine1: or(c.street, '[Street / area]') + ', ' + or(c.emirate, 'Ajman, UAE') + ' · P.O. Box ' + or(c.po, '[number]'),
+      footerLine2: 'Phone / WhatsApp: ' + or(c.phone, '[+971 number]') + ' · ' + or(c.email, '[email address]'),
+      trnShow: or(c.trn, '[TRN number]')
+    };
+  }
+}
+</script>
+</body>
+</html>
